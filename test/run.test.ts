@@ -81,6 +81,12 @@ test("a failed leaderboard fetch is reported and the unlock is still handled", a
   assert.equal(posted.length, 1);
 });
 
+test("a failed leaderboard fetch still counts toward the 15 minute throttle", async () => {
+  const { deps } = fakeDeps({ now: at("2026-12-01T05:10:00Z") });
+  const { state } = await runOnce(emptyState(YEAR), YEAR, deps);
+  assert.equal(state.lastFetchMs, at("2026-12-01T05:10:00Z").getTime());
+});
+
 test("an unlocked day is announced once with its title", async () => {
   const { deps, posted } = fakeDeps({ now: at("2026-12-01T05:10:00Z"), board: board({}) });
   const first = await runOnce(emptyState(YEAR), YEAR, deps);

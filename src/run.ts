@@ -33,9 +33,10 @@ export async function runOnce(input: State, year: number, deps: Deps): Promise<{
   const now = deps.now();
 
   if (state.lastFetchMs === null || now.getTime() - state.lastFetchMs >= MIN_FETCH_INTERVAL_MS) {
+    // Failed attempts count too, so a broken session does not hammer the site.
+    state.lastFetchMs = now.getTime();
     try {
       const board = await deps.fetchLeaderboard();
-      state.lastFetchMs = now.getTime();
       const text = formatLeaderboardEvents(year, diffLeaderboards(state.snapshot, board));
       // Snapshot only advances once Slack has the message, so a failed post is retried.
       if (text) await deps.post(text);
