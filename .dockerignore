@@ -1,7 +1,0 @@
-node_modules/
-.state/
-.git/
-.github/
-test/
-deploy/
-.env

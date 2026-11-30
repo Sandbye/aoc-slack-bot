@@ -6,22 +6,9 @@ Posts Advent of Code activity from a private leaderboard into one Slack channel:
 - **Stars**: who solved which day and part, and how long after unlock.
 - **Joins**: new members on the leaderboard.
 
-Runs every 30 minutes during December, either as a Cloud Run job in GCP or as a GitHub Actions cron job. No runtime dependencies (Node 24 runs the TypeScript directly).
+Runs as a GitHub Actions cron job every 30 minutes during December. No server, no runtime dependencies (Node 24 runs the TypeScript directly).
 
-## Setup on GCP (Cloud Run job)
-
-1. Slack channel and incoming webhook, and leaderboard access: steps 1 to 3 below.
-2. `AOC_LEADERBOARD_ID=123456 deploy/gcp.sh` (defaults: `PROJECT=airwallettest`, `REGION=europe-west1`, `AUTH=view-key`). It asks for the webhook URL and the view key or session, and creates:
-   - service account `aoc-slack-bot`
-   - bucket `<project>-aoc-slack-bot-state`, mounted at `/state` for the state file
-   - secrets `aoc-slack-webhook-url` and `aoc-view-key` (or `aoc-session`)
-   - Cloud Run job `aoc-slack-bot`, built from the `Dockerfile` via Cloud Build
-   - Cloud Scheduler job `aoc-slack-bot` on `7,37 * * 12 *` UTC
-3. Run once by hand to take the baseline: `gcloud run jobs execute aoc-slack-bot --project airwallettest --region europe-west1`.
-
-Ship a code change by re-running the `gcloud run jobs deploy` step from the script.
-
-## Setup on GitHub Actions
+## Setup
 
 1. **Slack channel**: create it, e.g. `#advent-of-code`.
 2. **Slack app with an incoming webhook**: <https://api.slack.com/apps> → Create New App → From scratch → Incoming Webhooks → on → Add New Webhook to Workspace → pick the channel. Copy the webhook URL.
@@ -47,7 +34,7 @@ Scheduled workflows only run from the default branch.
 - A day is announced only if its page actually exists. A page still missing 3 hours after unlock means the event has fewer days (2025 had 12), and the bot stops trying for that day.
 - If a Slack post fails, the stars are retried on the next run; the workflow run goes red.
 - State lives in the Actions cache (`.state/state.json`). If it is lost, the next run takes a new silent baseline.
-- Cost: about 1.500 Actions minutes in December. Free on a public repo; on a private repo it fits the free tier only if little else runs.
+- Cost: free on a public repo. A private repo would use about 1.500 Actions minutes in December.
 
 ## Local run
 
