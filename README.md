@@ -14,7 +14,7 @@ Runs as a GitHub Actions cron job every 30 minutes during December. No server, n
 2. **Slack app with an incoming webhook**: <https://api.slack.com/apps> → Create New App → From scratch → Incoming Webhooks → on → Add New Webhook to Workspace → pick the channel. Copy the webhook URL.
 3. **Leaderboard access**: the leaderboard id is the number in `adventofcode.com/<year>/leaderboard/private/view/<id>`. Then either:
    - a **read-only view key** (preferred: it cannot act as you). The leaderboard owner creates one on the leaderboard page.
-   - or the **`session` cookie** of a leaderboard member, from the browser dev tools on adventofcode.com. It acts as that account and expires after about a month.
+   - or the **`session` cookie** of a leaderboard member, from the browser dev tools on adventofcode.com. It acts as that account and expires eventually; renew it when the run fails with a non-200 leaderboard fetch.
 4. **GitHub repo**: push this repo, then under Settings → Secrets and variables → Actions add:
 
    | Kind | Name | Value |
