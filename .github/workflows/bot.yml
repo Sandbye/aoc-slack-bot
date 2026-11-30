@@ -1,0 +1,44 @@
+name: bot
+
+on:
+  schedule:
+    # Every 30 min in December; 05:07 UTC lands right after the 05:00 UTC unlock.
+    - cron: "7,37 * * 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aoc-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Restore state
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .state
+          key: aoc-state-${{ github.run_id }}
+          restore-keys: aoc-state-
+      - name: Run bot
+        run: node src/main.ts
+        env:
+          AOC_LEADERBOARD_ID: ${{ vars.AOC_LEADERBOARD_ID }}
+          AOC_SESSION: ${{ secrets.AOC_SESSION }}
+          AOC_VIEW_KEY: ${{ secrets.AOC_VIEW_KEY }}
+          AOC_USER_AGENT: ${{ vars.AOC_USER_AGENT }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .state
+          key: aoc-state-${{ github.run_id }}-${{ github.run_attempt }}
