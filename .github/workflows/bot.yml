@@ -2,8 +2,8 @@ name: bot
 
 on:
   schedule:
-    # Every 30 min in December; 05:07 UTC lands right after the 05:00 UTC unlock.
-    - cron: "7,37 * * 12 *"
+    # Every 15 min in December (the AoC polling floor); 05:07 UTC lands right after the 05:00 UTC unlock.
+    - cron: "7,22,37,52 * * 12 *"
   workflow_dispatch:
 
 permissions:

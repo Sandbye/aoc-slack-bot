@@ -6,7 +6,7 @@ Posts Advent of Code activity from a private leaderboard into one Slack channel:
 - **Stars**: who solved which day and part, and how long after unlock.
 - **Joins**: new members on the leaderboard.
 
-Runs as a GitHub Actions cron job every 30 minutes during December. No server, no runtime dependencies (Node 24 runs the TypeScript directly).
+Runs as a GitHub Actions cron job every 15 minutes during December. No server, no runtime dependencies (Node 24 runs the TypeScript directly).
 
 ## Setup
 
@@ -34,7 +34,7 @@ Scheduled workflows only run from the default branch.
 - A day is announced only if its page actually exists. A page still missing 3 hours after unlock means the event has fewer days (2025 had 12), and the bot stops trying for that day.
 - If a Slack post fails, the stars are retried on the next run; the workflow run goes red.
 - State lives in the Actions cache (`.state/state.json`). If it is lost, the next run takes a new silent baseline.
-- Cost: free on a public repo. A private repo would use about 1.500 Actions minutes in December.
+- Cost: free on a public repo. A private repo would use about 3.000 Actions minutes in December.
 
 ## Local run
 
